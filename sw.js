@@ -1,79 +1,67 @@
 
-const CACHE_NAME = "military-quiz-v2";
+const CACHE_NAME = 'military-quiz-v4';
 
 const FILES_TO_CACHE = [
-    "./",
-    "./index.html",
-    "./manifest.json"
+    './',
+    './index.html',
+    './manifest.json'
 ];
 
-// 安裝新版 Service Worker
-self.addEventListener("install", function(event) {
+// 安裝離線快取
+self.addEventListener('install', event => {
     event.waitUntil(
-        caches.open(CACHE_NAME).then(function(cache) {
-            return cache.addAll(FILES_TO_CACHE);
-        })
+        caches.open(CACHE_NAME)
+            .then(cache => cache.addAll(FILES_TO_CACHE))
+            .then(() => self.skipWaiting())
     );
-
-    self.skipWaiting();
 });
 
-// 啟用新版並清除舊快取
-self.addEventListener("activate", function(event) {
+// 清除舊版本快取
+self.addEventListener('activate', event => {
     event.waitUntil(
-        caches.keys().then(function(cacheNames) {
-            return Promise.all(
-                cacheNames
-                    .filter(function(cacheName) {
-                        return cacheName.startsWith("military-quiz-") &&
-                               cacheName !== CACHE_NAME;
-                    })
-                    .map(function(cacheName) {
-                        return caches.delete(cacheName);
-                    })
-            );
-        })
+        caches.keys()
+            .then(keys => Promise.all(
+                keys
+                    .filter(key =>
+                        key.startsWith('military-quiz-') &&
+                        key !== CACHE_NAME
+                    )
+                    .map(key => caches.delete(key))
+            ))
+            .then(() => self.clients.claim())
     );
-
-    self.clients.claim();
 });
 
-// 網頁請求：有網路時優先取得最新版本
-self.addEventListener("fetch", function(event) {
+// 優先讀取網路最新版，沒有網路時使用離線快取
+self.addEventListener('fetch', event => {
+    if (
+        event.request.method !== 'GET' ||
+        new URL(event.request.url).origin !== self.location.origin
+    ) return;
 
-    if (event.request.method !== "GET") {
-        return;
-    }
+    event.respondWith((async () => {
+        const cache = await caches.open(CACHE_NAME);
 
-    event.respondWith(
-        fetch(event.request)
-            .then(function(networkResponse) {
+        try {
+            const response = await fetch(event.request);
 
-                if (
-                    networkResponse &&
-                    networkResponse.status === 200 &&
-                    networkResponse.type === "basic"
-                ) {
-                    const responseToCache = networkResponse.clone();
+            if (response.ok) {
+                await cache.put(
+                    event.request,
+                    response.clone()
+                );
+            }
 
-                    caches.open(CACHE_NAME).then(function(cache) {
-                        cache.put(event.request, responseToCache);
-                    });
-                }
+            return response;
 
-                return networkResponse;
-            })
-            .catch(function() {
-                return caches.match(event.request).then(function(cachedResponse) {
-
-                    if (cachedResponse) {
-                        return cachedResponse;
-                    }
-
-                    if (event.request.mode === "navigate") {
-                        return caches.match("./index.html");
-                    }
-                });
-            })
-    );
+        } catch (error) {
+            return await cache.match(event.request) ||
+                (
+                    event.request.mode === 'navigate'
+                    ? await cache.match('./index.html')
+                    : null
+                ) ||
+                Response.error();
+        }
+    })());
 });
