@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
@@ -5,32 +6,295 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <link rel="manifest" href="manifest.json">
 <title>週考練習測驗</title>
+
 <style>
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0;min-height:100%;touch-action:manipulation}body{background:#f2f4f7;color:#222;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.container{max-width:600px;margin:auto;padding:20px 16px 50px}h1{text-align:center;font-size:28px;margin:10px 0 25px}.card{background:white;border-radius:18px;padding:20px;margin-bottom:18px;box-shadow:0 4px 14px #00000014}button{display:block;width:100%;min-height:54px;padding:12px 16px;margin-top:10px;border:0;border-radius:14px;font-size:18px;font-weight:600;background:#e9eef5;color:#222;cursor:pointer;touch-action:manipulation;appearance:none;-webkit-appearance:none;transition:transform .05s,opacity .05s}button:active{transform:scale(.97);opacity:.82}button:disabled{opacity:.4;cursor:default}.week-nav{display:flex;gap:10px;margin-bottom:18px}.week-nav button{flex:1;margin:0}.random-btn{background:#222;color:white;margin-bottom:12px}#extraQuestionButton{background:#2879d0;color:white;margin-bottom:22px}.answer-btn{background:#3b82f6;color:white}.hint-btn{background:#f4c430}.next-btn{background:#22a06b;color:white}.prev-btn{background:#64748b;color:white}.back-btn{background:#777;color:white}.menu-title{font-size:20px;font-weight:700;margin:10px 0}.question-number{text-align:center;font-size:16px;color:#777;margin-bottom:10px}.question{font-size:22px;font-weight:700;line-height:1.6;background:#f8fafc;padding:18px;border-radius:14px;margin-bottom:15px;overflow-wrap:anywhere}.answer,.hint-answer{margin-top:18px;padding:18px;border-radius:14px;white-space:pre-wrap;overflow-wrap:anywhere}.answer{background:#f0fdf4;font-size:20px;line-height:1.7}.hint-answer{background:#fffbea;font-size:22px;line-height:1.8;letter-spacing:1px;min-height:60px}.hidden{display:none!important}@media(max-width:380px){.container{padding-left:12px;padding-right:12px}h1{font-size:25px}button{font-size:17px}.question,.hint-answer{font-size:20px}}
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+    margin: 0;
+    min-height: 100%;
+    touch-action: manipulation;
+}
+
+body {
+    background: #f2f4f7;
+    color: #222;
+    font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", "Noto Sans TC", sans-serif;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    padding: 20px 16px 50px;
+}
+
+h1 {
+    text-align: center;
+    font-size: 28px;
+    margin: 10px 0 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 18px;
+    padding: 20px;
+    margin-bottom: 18px;
+    box-shadow: 0 4px 14px #00000014;
+}
+
+button {
+    display: block;
+    width: 100%;
+    min-height: 54px;
+    padding: 12px 16px;
+    margin-top: 10px;
+    border: 0;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 600;
+    background: #e9eef5;
+    color: #222;
+    cursor: pointer;
+    touch-action: manipulation;
+    appearance: none;
+    -webkit-appearance: none;
+    transition: transform .05s, opacity .05s;
+}
+
+button:active {
+    transform: scale(.97);
+    opacity: .82;
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+.week-nav {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.week-nav button {
+    flex: 1;
+    margin: 0;
+}
+
+.random-btn {
+    background: #222;
+    color: white;
+    margin-bottom: 12px;
+}
+
+#extraQuestionButton {
+    background: #2879d0;
+    color: white;
+    margin-bottom: 22px;
+}
+
+.answer-btn {
+    background: #3b82f6;
+    color: white;
+}
+
+.hint-btn {
+    background: #f4c430;
+}
+
+.next-btn {
+    background: #22a06b;
+    color: white;
+}
+
+.prev-btn {
+    background: #64748b;
+    color: white;
+}
+
+.back-btn {
+    background: #777;
+    color: white;
+}
+
+.menu-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin: 10px 0;
+}
+
+.question-number {
+    text-align: center;
+    font-size: 16px;
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.question {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.6;
+    background: #f8fafc;
+    padding: 18px;
+    border-radius: 14px;
+    margin-bottom: 15px;
+    overflow-wrap: anywhere;
+}
+
+.answer, .hint-answer {
+    margin-top: 18px;
+    padding: 18px;
+    border-radius: 14px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.answer {
+    background: #f0fdf4;
+    font-size: 20px;
+    line-height: 1.7;
+}
+
+.hint-answer {
+    background: #fffbea;
+    font-size: 22px;
+    line-height: 1.8;
+    letter-spacing: 1px;
+    min-height: 60px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+@media (max-width: 380px) {
+    .container {
+        padding-left: 12px;
+        padding-right: 12px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    button {
+        font-size: 17px;
+    }
+
+    .question, .hint-answer {
+        font-size: 20px;
+    }
+}
 </style>
 </head>
+
 <body>
+
 <div class="container">
+
 <section id="homePage">
-<h1>⚔️戰術題庫（步兵）測驗</h1>
-<div class="week-nav"><button id="prevWeek" type="button">⬅ 本週</button><button id="nextWeek" type="button">下一週 ➡</button></div>
-<div class="card">
-<button id="randomButton" class="random-btn">🎲 隨機出題</button>
-<button id="extraQuestionButton" class="hidden"></button>
-<div class="menu-title">📖 選擇題目</div><div id="questionList"></div>
-</div></section>
-<section id="quizPage" class="hidden"><div class="card">
-<div id="questionNumber" class="question-number"></div><div id="questionText" class="question"></div>
-<button id="answerButton" class="answer-btn">🔵 顯示完整答案</button><div id="fullAnswer" class="answer hidden"></div>
-<button id="hintButton" class="hint-btn">🟡 一個字一個字提示</button><div id="hintAnswer" class="hint-answer hidden"></div>
-<button id="prevButton" class="prev-btn">⬅️ 上一題</button><button id="nextButton" class="next-btn">➡️ 下一題</button><button id="backButton" class="back-btn">← 回到題目選擇</button>
-</div></section></div>
+
+    <h1>⚔️戰術題庫（步兵）測驗</h1>
+
+    <div class="week-nav">
+
+        <button id="prevWeek" type="button">
+            ⬅ 本週
+        </button>
+
+        <button id="nextWeek" type="button">
+            下一週 ➡
+        </button>
+
+    </div>
+
+    <div class="card">
+
+        <button id="randomButton" class="random-btn">
+            🎲 隨機出題
+        </button>
+
+        <button id="extraQuestionButton" class="hidden">
+        </button>
+
+        <div class="menu-title">
+            📖 選擇題目
+        </div>
+
+        <div id="questionList"></div>
+
+    </div>
+
+</section>
+
+<section id="quizPage" class="hidden">
+
+    <div class="card">
+
+        <div id="questionNumber"
+            class="question-number"></div>
+
+        <div id="questionText"
+            class="question"></div>
+
+        <button id="answerButton" class="answer-btn">
+            🔵 顯示完整答案
+        </button>
+
+        <div id="fullAnswer"
+            class="answer hidden"></div>
+
+        <button id="hintButton" class="hint-btn">
+            🟡 一個字一個字提示
+        </button>
+
+        <div id="hintAnswer"
+            class="hint-answer hidden"></div>
+
+        <button id="prevButton" class="prev-btn">
+            ⬅️ 上一題
+        </button>
+
+        <button id="nextButton" class="next-btn">
+            ➡️ 下一題
+        </button>
+
+        <button id="backButton" class="back-btn">
+            ← 回到題目選擇
+        </button>
+
+    </div>
+
+</section>
+
+</div>
+
 <script>
-// 每週題庫：新增週次只需要在 weeks 陣列加入一個物件。
-// 請將第一週及第二週的範例替換為自己的題目。extra 設為 null 可隱藏藍色按鈕。
-const weeks = [
+
+// ========================================
+// 每週題庫設定
+// startDate 為台灣生效日期及時間
+// ========================================
+
+const allWeeks = [
+
+    // ====================================
+    // 本週題庫
+    // ====================================
+
     {
+        startDate: "2026-12-01T18:30:00+08:00",
+
         questions: [
+
             {
         question:
             "尖兵排長口述命令內容？",
@@ -113,16 +377,26 @@ const weeks = [
     answer:
         "左(右)臂向左平伸，掌心向下。"
 }
+
         ],
+
         extra: {
-            button: "📝 國軍教戰總則",
+            button: "📝 國軍教戰總則12",
             question: "國軍教戰總則第十二條",
-            answer: "協調合作協調合作為發揮統合戰力之基礎，亦為我三軍官兵必具之素養，務期於平時教育訓練與日常勤務中，深切體認彼此任務、特性、能力與限制因素，培養團隊精神；戰時尤須瞭解全般作戰構想與指揮管制關係，使思想觀念一致，行動密切配合。凡審查全般狀況，各自注重其職責，努力於其任務之遂行者，即符協調合作、發揮統合戰力之旨趣。"
+            answer: "協調合作 協調合作為發揮統合戰力之基礎，亦為我三軍官兵必具之素養，務期於平時教育訓練與日常勤務中，深切體認彼此任務、特性、能力與限制因素，培養團隊精神；戰時尤須瞭解全般作戰構想與指揮管制關係，使思想觀念一致，行動密切配合。凡審查全般狀況，各自注重其職責，努力於其任務之遂行者，即符協調合作、發揮統合戰力之旨趣。"
         }
     },
+
+    // ====================================
+    // 下一週題庫
+    // ====================================
+
     {
+        startDate: "2026-12-08T08:00:00+08:00",
+
         questions: [
-        {
+
+            {
             question:
             "野戰要務為何？",
 
@@ -286,74 +560,631 @@ const weeks = [
     answer:
         "左(右)臂向左平伸，掌心向下。"
 }
+
         ],
+
         extra: {
-            button: "📝 國軍教戰總則",
+            button: "📝 國軍教戰總則13",
             question: "國軍教戰總則第十三條",
             answer: "軍事教育 軍事教育為哲學、科學、兵學三者融會而成。哲學為戰爭精神之原動力，亦即戰鬥意志之泉源；科學為現代化之張本，亦即建軍備戰應具之知能；而兵學為戰場實用之原則，亦即剋敵制勝之用兵藝術。各級幹部應融會此三種學養修己達人，創機造勢，發揮無比潛力；尤須針對敵情，洞悉其強點與弱點，研究有效之戰具戰法，掌握機先，形成優勢，以求制敵勝敵。"
         }
-    }
+    },
+
+    // ====================================
+    // 下下週題庫（尚未提供，先保留註解）
+    // ====================================
+
+    /*
+    {
+        startDate: "2026-12-14T08:00:00+08:00",
+
+        questions: [
+
+            {
+                question: "機步部隊之能力為何？",
+                answer: "(1)高度機動力。\n(2)猛烈衝擊力。\n(3)熾盛之火力。\n(4)可在化生放核狀況下逐行戰鬥。\n(5)可在任何時間、天候及地形狀況下，逐行下車戰鬥。"
+            },
+
+            {
+                question: "機步部隊之特性為何？",
+                answer: "(1)裝甲防護力。\n(2)強大火力。\n(3)機動力。\n(4)震撼力。\n(5)靈活通信。"
+            },
+
+            {
+                question: "部隊指揮程序為何？",
+                answer: "(1)受領任務。\n(2)下達預備命令。\n(3)擬定初步計畫。\n(4)處置下列事項。\n(5)實施偵察。\n(6)完成計畫。\n(7)下達命令。\n(8)督導實施。"
+            },
+
+            {
+                question: "受領任務要領為何？",
+                answer: "(1)確實瞭解任務。\n(2)擬定初步時間管制。\n(3)分析地形、天候、敵情。\n(4)實施任務分析。\n(5)完成預備命令。"
+            },
+
+            {
+                question: "任務分析可分析那些要項？",
+                answer: "(1)特定行動。\n(2)推斷行動。(3)關鍵行動。"
+            },
+
+            {
+                question: "擬定初步計畫要領為何？",
+                answer: "(1)各部隊任務及編組。\n(2)戰鬥隊形。\n(3)配屬部隊運用。\n(4)警戒措施。"
+            },
+
+            {
+                question: "處置下列事項為何？",
+                answer: "(1)計畫偵察。\n(2)計畫下達命令。\n(3)部隊調動。"
+            },
+
+            {
+                question: "命令五大格式為何？",
+                answer: "(1)狀況。\n(2)任務。\n(3)執行。\nA.作戰構想。\nB.各部隊任務。\nC.協調指示事項。\n(4)勤務支援與政戰。\n(5)指揮與通信電子。"
+            },
+
+            {
+                question: "偵察之意義為何？",
+                answer: "利用目視或其他偵測方法，以獲取有關之敵情、天候及地形等情報資料，以為作戰與戰鬥指導之依據。"
+            },
+
+            {
+                question: "搜索之意義為何？",
+                answer: "在作戰前或作戰中，使用兵力或器材，直接蒐集敵人及作戰地區情報資料，以供指揮官狀況判斷及作戰指導之依據。"
+            },
+
+        ],
+
+        extra: {
+            button: "📝 國軍教戰總則14",
+            question: "國軍教戰總則第十四條",
+            answer: "軍隊訓練 訓練乃戰力之泉源，戰勝之憑藉，全體官兵應本良知血性，自覺自動，從事訓練，期成勁旅。軍隊訓練以準則為依據，以練力、練技、練膽、練心、練指揮為要著，務期求實求精，從嚴從難，以建立國軍訓練之優良傳統，培養勇猛頑強之戰鬥作風。尤須針對敵情，摹擬實戰，以實人、實物、實時、實地、實情、實作，採對抗方式勤訓苦練，而達超敵勝敵之目標。"
+        }
+    },
+    */
+
 ];
-// 以下為主程式，新增題庫時不必修改。
-const $ = id => document.getElementById(id);
-let currentWeek = 0, position = 0, order = [], revealed = 0, extraMode = false;
-const punctuation = /[\s.,!?，。！？、；：：「」『』（）()【】《》〈〉…—\-_]/;
-function renderWeek(){
-    const week = weeks[currentWeek];
-    order = []; position = 0; revealed = 0; extraMode = false;
-    $('prevWeek').disabled = currentWeek === 0;
-    $('nextWeek').disabled = currentWeek === weeks.length - 1;
-    $('randomButton').disabled = week.questions.length === 0;
-    $('extraQuestionButton').classList.toggle('hidden', !week.extra);
-    $('extraQuestionButton').textContent = week.extra ? week.extra.button : '';
-    $('questionList').replaceChildren();
-    week.questions.forEach((item,i)=>{
-        const button = document.createElement('button');
-        button.type = 'button'; button.textContent = `第 ${i+1} 題`;
-        button.onclick = ()=>startQuiz(i,false);
-        $('questionList').appendChild(button);
+
+
+// ========================================
+// 以下為主程式
+// 新增每週題庫時不需要修改
+// ========================================
+
+
+// 自動依照生效日期排序
+
+allWeeks.sort((a, b) =>
+    new Date(a.startDate).getTime() -
+    new Date(b.startDate).getTime()
+);
+
+
+// 自動取得本週及下一週
+// 排除舊題庫，隱藏更後面的題庫
+
+function getActiveWeeks() {
+
+    const now = Date.now();
+
+    let activeIndex = -1;
+
+    allWeeks.forEach((week, index) => {
+
+        const startTime =
+            new Date(week.startDate).getTime();
+
+        if (startTime <= now) {
+            activeIndex = index;
+        }
+
     });
+
+    if (activeIndex === -1) {
+        return allWeeks.slice(0, 1);
+    }
+
+    return allWeeks.slice(
+        activeIndex,
+        activeIndex + 2
+    );
+
+}
+
+
+// 初始化題庫
+
+let weeks = getActiveWeeks();
+
+const $ = id => document.getElementById(id);
+
+let currentWeek = 0;
+let position = 0;
+let order = [];
+let revealed = 0;
+let extraMode = false;
+
+const punctuation =
+    /[\s.,!?，。！？、；：：「」『』（）()【】《》〈〉…—\-_]/;
+
+
+// ========================================
+// 顯示當週題庫
+// ========================================
+
+function renderWeek() {
+
+    const week = weeks[currentWeek];
+
+    order = [];
+    position = 0;
+    revealed = 0;
+    extraMode = false;
+
+    $('prevWeek').disabled =
+        !week || currentWeek === 0;
+
+    $('nextWeek').disabled =
+        !week || currentWeek >= weeks.length - 1;
+
+    $('randomButton').disabled =
+        !week || week.questions.length === 0;
+
+    $('questionList').replaceChildren();
+
+    if (!week) {
+
+        $('extraQuestionButton')
+            .classList.add('hidden');
+
+        $('questionList').textContent =
+            '尚未新增題庫';
+
+        backHome();
+
+        return;
+    }
+
+    $('extraQuestionButton').classList.toggle(
+        'hidden',
+        !week.extra
+    );
+
+    $('extraQuestionButton').textContent =
+        week.extra ? week.extra.button : '';
+
+    week.questions.forEach((item, i) => {
+
+        const button =
+            document.createElement('button');
+
+        button.type = 'button';
+
+        button.textContent = `第 ${i + 1} 題`;
+
+        button.onclick = () => startQuiz(i, false);
+
+        $('questionList').appendChild(button);
+
+    });
+
     backHome();
+
 }
-function backHome(){ $('quizPage').classList.add('hidden'); $('homePage').classList.remove('hidden'); window.scrollTo(0,0); }
-function startQuiz(index,random){
-    extraMode=false; order=weeks[currentWeek].questions.map((_,i)=>i);
-    if(!order.length)return;
-    if(random) for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
-    position=index; openQuiz();
+
+
+// ========================================
+// 返回首頁
+// ========================================
+
+function backHome() {
+
+    $('quizPage').classList.add('hidden');
+
+    $('homePage').classList.remove('hidden');
+
+    window.scrollTo(0, 0);
+
 }
-function item(){return extraMode ? weeks[currentWeek].extra : weeks[currentWeek].questions[order[position]];}
-function openQuiz(){ $('homePage').classList.add('hidden'); $('quizPage').classList.remove('hidden'); loadQuestion(); }
-function loadQuestion(){
-    revealed=0;
-    $('questionNumber').classList.toggle('hidden',extraMode);
-    $('questionNumber').textContent=extraMode?'':`第 ${position+1} / ${order.length} 題`;
-    $('questionText').textContent=item().question;
-    for(const id of ['fullAnswer','hintAnswer']){$(id).textContent='';$(id).classList.add('hidden');}
-    $('hintButton').textContent='🟡 一個字一個字提示';
-    $('prevButton').classList.toggle('hidden',extraMode); $('nextButton').classList.toggle('hidden',extraMode);
-    window.scrollTo(0,0);
+
+
+// ========================================
+// 開始測驗
+// ========================================
+
+function startQuiz(index, random) {
+
+    if (!weeks[currentWeek]) return;
+
+    extraMode = false;
+
+    order = weeks[currentWeek].questions.map(
+        (_, i) => i
+    );
+
+    if (!order.length) return;
+
+    if (random) {
+
+        for (let i = order.length - 1; i > 0; i--) {
+
+            const j = Math.floor(
+                Math.random() * (i + 1)
+            );
+
+            [order[i], order[j]] =
+                [order[j], order[i]];
+
+        }
+
+    }
+
+    position = index;
+
+    openQuiz();
+
 }
-$('prevWeek').onclick=()=>{if(currentWeek>0){currentWeek--;renderWeek();}};
-$('nextWeek').onclick=()=>{if(currentWeek<weeks.length-1){currentWeek++;renderWeek();}};
-$('randomButton').onclick=()=>startQuiz(0,true);
-$('extraQuestionButton').onclick=()=>{if(weeks[currentWeek].extra){extraMode=true;openQuiz();}};
-$('answerButton').onclick=()=>{$('fullAnswer').textContent=item().answer;$('fullAnswer').classList.remove('hidden');};
-$('hintButton').onclick=()=>{
-    const chars=Array.from(item().answer);
-    while(revealed<chars.length&&punctuation.test(chars[revealed]))revealed++;
-    if(revealed<chars.length)revealed++;
-    while(revealed<chars.length&&punctuation.test(chars[revealed]))revealed++;
-    $('hintAnswer').textContent=extraMode?chars.slice(0,revealed).join(''):chars.map((c,i)=>i<revealed||punctuation.test(c)?c:'＿').join('');
-    $('hintAnswer').classList.remove('hidden');
-    if(revealed>=chars.length)$('hintButton').textContent='✅ 已全部提示';
+
+
+// ========================================
+// 取得目前題目
+// ========================================
+
+function item() {
+
+    return extraMode
+
+        ? weeks[currentWeek].extra
+
+        : weeks[currentWeek].questions[
+            order[position]
+        ];
+
+}
+
+
+// ========================================
+// 開啟測驗頁面
+// ========================================
+
+function openQuiz() {
+
+    $('homePage').classList.add('hidden');
+
+    $('quizPage').classList.remove('hidden');
+
+    loadQuestion();
+
+}
+
+
+// ========================================
+// 載入題目
+// ========================================
+
+function loadQuestion() {
+
+    revealed = 0;
+
+    $('questionNumber').classList.toggle(
+        'hidden',
+        extraMode
+    );
+
+    $('questionNumber').textContent =
+        extraMode
+        ? ''
+        : `第 ${position + 1} / ${order.length} 題`;
+
+    $('questionText').textContent =
+        item().question;
+
+    for (const id of ['fullAnswer', 'hintAnswer']) {
+
+        $(id).textContent = '';
+
+        $(id).classList.add('hidden');
+
+    }
+
+    $('hintButton').textContent =
+        '🟡 一個字一個字提示';
+
+    $('prevButton').classList.toggle(
+        'hidden',
+        extraMode
+    );
+
+    $('nextButton').classList.toggle(
+        'hidden',
+        extraMode
+    );
+
+    window.scrollTo(0, 0);
+
+}
+
+
+// ========================================
+// 本週按鈕
+// ========================================
+
+$('prevWeek').onclick = () => {
+
+    if (currentWeek > 0) {
+
+        currentWeek = 0;
+
+        renderWeek();
+
+    }
+
 };
-$('prevButton').onclick=()=>{if(position>0){position--;loadQuestion();}else alert('你在第一題！');};
-$('nextButton').onclick=()=>{if(position<order.length-1){position++;loadQuestion();}else{alert('🎉 已經完成所有題目！');backHome();}};
-$('backButton').onclick=backHome;
-for(const event of ['gesturestart','gesturechange','gestureend'])document.addEventListener(event,e=>e.preventDefault(),{passive:false});
+
+
+// ========================================
+// 下一週按鈕
+// ========================================
+
+$('nextWeek').onclick = () => {
+
+    if (currentWeek < weeks.length - 1) {
+
+        currentWeek++;
+
+        renderWeek();
+
+    }
+
+};
+
+
+// ========================================
+// 隨機出題
+// ========================================
+
+$('randomButton').onclick = () => {
+
+    startQuiz(0, true);
+
+};
+
+
+// ========================================
+// 國軍教戰總則
+// ========================================
+
+$('extraQuestionButton').onclick = () => {
+
+    if (weeks[currentWeek]?.extra) {
+
+        extraMode = true;
+
+        openQuiz();
+
+    }
+
+};
+
+
+// ========================================
+// 顯示完整答案
+// ========================================
+
+$('answerButton').onclick = () => {
+
+    $('fullAnswer').textContent =
+        item().answer;
+
+    $('fullAnswer').classList.remove('hidden');
+
+};
+
+
+// ========================================
+// 一個字一個字提示
+// ========================================
+
+$('hintButton').onclick = () => {
+
+    const chars = Array.from(item().answer);
+
+    while (
+        revealed < chars.length &&
+        punctuation.test(chars[revealed])
+    ) {
+        revealed++;
+    }
+
+    if (revealed < chars.length) {
+        revealed++;
+    }
+
+    while (
+        revealed < chars.length &&
+        punctuation.test(chars[revealed])
+    ) {
+        revealed++;
+    }
+
+    $('hintAnswer').textContent = extraMode
+
+        ? chars.slice(0, revealed).join('')
+
+        : chars.map((c, i) =>
+
+            i < revealed || punctuation.test(c)
+
+                ? c
+
+                : '＿'
+
+        ).join('');
+
+    $('hintAnswer').classList.remove('hidden');
+
+    if (revealed >= chars.length) {
+
+        $('hintButton').textContent =
+            '✅ 已全部提示';
+
+    }
+
+};
+
+
+// ========================================
+// 上一題
+// ========================================
+
+$('prevButton').onclick = () => {
+
+    if (position > 0) {
+
+        position--;
+
+        loadQuestion();
+
+    } else {
+
+        alert('你在第一題！');
+
+    }
+
+};
+
+
+// ========================================
+// 下一題
+// ========================================
+
+$('nextButton').onclick = () => {
+
+    if (position < order.length - 1) {
+
+        position++;
+
+        loadQuestion();
+
+    } else {
+
+        alert('🎉 已經完成所有題目！');
+
+        backHome();
+
+    }
+
+};
+
+
+$('backButton').onclick = backHome;
+
+
+// ========================================
+// 自動更新本週題庫
+// ========================================
+
+function checkWeekUpdate() {
+
+    const updatedWeeks = getActiveWeeks();
+
+    const changed =
+
+        updatedWeeks.length !== weeks.length ||
+
+        updatedWeeks.some(
+            (week, index) => week !== weeks[index]
+        );
+
+    if (changed) {
+
+        weeks = updatedWeeks;
+
+        currentWeek = 0;
+
+        renderWeek();
+
+        console.log('題庫已自動更新');
+
+    }
+
+}
+
+
+// 每秒檢查一次
+
+setInterval(checkWeekUpdate, 1000);
+
+
+// 手機從背景返回時立即檢查
+
+document.addEventListener(
+    'visibilitychange',
+    () => {
+
+        if (!document.hidden) {
+
+            checkWeekUpdate();
+
+        }
+
+    }
+);
+
+
+// 重新開啟網頁時檢查
+
+window.addEventListener(
+    'pageshow',
+    checkWeekUpdate
+);
+
+window.addEventListener(
+    'focus',
+    checkWeekUpdate
+);
+
+
+// ========================================
+// 防止 iPhone 手勢縮放
+// ========================================
+
+for (const event of [
+    'gesturestart',
+    'gesturechange',
+    'gestureend'
+]) {
+
+    document.addEventListener(
+        event,
+        e => e.preventDefault(),
+        { passive: false }
+    );
+
+}
+
+
+// ========================================
+// 初始化網頁
+// ========================================
+
 renderWeek();
-if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(console.error));
+
+
+// ========================================
+// 離線快取
+// ========================================
+
+if ('serviceWorker' in navigator) {
+
+    window.addEventListener('load', () => {
+
+        navigator.serviceWorker
+            .register('./sw.js')
+            .catch(console.error);
+
+    });
+
+}
+
 </script>
+
 </body>
 </html>
