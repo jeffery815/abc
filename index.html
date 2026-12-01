@@ -660,11 +660,12 @@ allWeeks.sort((a, b) =>
 // 自動取得本週及下一週
 // 排除舊題庫，隱藏更後面的題庫
 
+
 function getActiveWeeks() {
 
     const now = Date.now();
 
-    let activeIndex = -1;
+    let activeIndex = 0;
 
     allWeeks.forEach((week, index) => {
 
@@ -677,16 +678,13 @@ function getActiveWeeks() {
 
     });
 
-    if (activeIndex === -1) {
-        return allWeeks.slice(0, 1);
-    }
-
     return allWeeks.slice(
         activeIndex,
         activeIndex + 2
     );
 
 }
+
 
 
 // 初始化題庫
