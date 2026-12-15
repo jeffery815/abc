@@ -192,6 +192,22 @@ button:disabled {
         font-size: 20px;
     }
 }
+
+.drawing-svg {
+    display: block;
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    margin: 10px auto;
+}
+
+.draw-stroke {
+    fill: none;
+    stroke: #222;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
 </style>
 </head>
 
@@ -658,13 +674,14 @@ const allWeeks = [
             },
 
             {
-                question: "",
-                answer: ""
+                question: "觀測之意義為何？",
+                answer: "藉肉眼與器材，觀察測度敵軍行動及各項影響作戰因素之變化，藉以隨時掌握靜態與動態之敵情、天候、地形及火力效果等，以尋求破敵之機。"
             },
 
             {
-                question: "觀測之意義為何？",
-                answer: "藉肉眼與器材，觀察測度敵軍行動及各項影響作戰因素之變化，藉以隨時掌握靜態與動態之敵情、天候、地形及火力效果等，以尋求破敵之機。"
+                question: "機步排兵棋符號？(請使用規格版作圖)",
+                answer: "",
+                type: "drawing"
             },
 
             {
@@ -921,7 +938,52 @@ function openQuiz() {
 
 }
 
+// ========================================
+// 圖形題：逐筆繪製
+// ========================================
 
+function renderDrawing(target, count) {
+
+    const strokes = [
+
+        // 外框四邊
+        `<line x1="40" y1="30" x2="260" y2="30"/>`,
+        `<line x1="260" y1="30" x2="260" y2="190"/>`,
+        `<line x1="260" y1="190" x2="40" y2="190"/>`,
+        `<line x1="40" y1="190" x2="40" y2="30"/>`,
+
+        // 兩條交叉線
+        `<line x1="40" y1="30" x2="260" y2="190"/>`,
+        `<line x1="260" y1="30" x2="40" y2="190"/>`,
+
+        // 中間橫向橢圓
+        `<ellipse cx="150" cy="110" rx="55" ry="18"/>`,
+
+        // 上方三個實心圓點
+        `<circle cx="110" cy="55" r="5" fill="#222"/>`,
+        `<circle cx="150" cy="55" r="5" fill="#222"/>`,
+        `<circle cx="190" cy="55" r="5" fill="#222"/>`,
+
+        // 下方三個空心圓圈
+        `<circle cx="110" cy="165" r="9"/>`,
+        `<circle cx="150" cy="165" r="9"/>`,
+        `<circle cx="190" cy="165" r="9"/>`
+
+    ];
+
+    target.innerHTML = `
+        <svg
+            class="drawing-svg"
+            viewBox="0 0 300 220"
+            xmlns="http://www.w3.org/2000/svg">
+
+            ${strokes.slice(0, count).map(s =>
+                `<g class="draw-stroke">${s}</g>`
+            ).join('')}
+
+        </svg>
+    `;
+}
 // ========================================
 // 載入題目
 // ========================================
@@ -1037,8 +1099,16 @@ $('extraQuestionButton').onclick = () => {
 
 $('answerButton').onclick = () => {
 
-    $('fullAnswer').textContent =
-        item().answer;
+    if (item().type === 'drawing') {
+
+        renderDrawing($('fullAnswer'), 13);
+
+    } else {
+
+        $('fullAnswer').textContent =
+            item().answer;
+
+    }
 
     $('fullAnswer').classList.remove('hidden');
 
@@ -1051,6 +1121,26 @@ $('answerButton').onclick = () => {
 
 $('hintButton').onclick = () => {
 
+    // 圖形題
+    if (item().type === 'drawing') {
+
+        revealed = Math.min(revealed + 1, 13);
+
+        renderDrawing($('hintAnswer'), revealed);
+
+        $('hintAnswer').classList.remove('hidden');
+
+        if (revealed >= 13) {
+
+            $('hintButton').textContent =
+                '✅ 圖形已全部完成';
+
+        }
+
+        return;
+    }
+
+    // 一般文字題
     const chars = Array.from(item().answer);
 
     while (
