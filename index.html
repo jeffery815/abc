@@ -942,6 +942,7 @@ function openQuiz() {
 // 圖形題：逐筆繪製
 // ========================================
 
+
 function renderDrawing(target, count) {
 
     const strokes = [
@@ -985,19 +986,6 @@ function renderDrawing(target, count) {
     `;
 }
 
-    target.innerHTML = `
-        <svg
-            class="drawing-svg"
-            viewBox="0 0 300 220"
-            xmlns="http://www.w3.org/2000/svg">
-
-            ${strokes.slice(0, count).map(s =>
-                `<g class="draw-stroke">${s}</g>`
-            ).join('')}
-
-        </svg>
-    `;
-}
 // ========================================
 // 載入題目
 // ========================================
