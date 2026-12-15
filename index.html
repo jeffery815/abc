@@ -196,7 +196,7 @@ button:disabled {
 .drawing-svg {
     display: block;
     width: 100%;
-    max-width: 360px;
+    max-width: 320px;
     height: auto;
     margin: 10px auto;
 }
@@ -947,29 +947,43 @@ function renderDrawing(target, count) {
     const strokes = [
 
         // 外框四邊
-        `<line x1="40" y1="30" x2="260" y2="30"/>`,
-        `<line x1="260" y1="30" x2="260" y2="190"/>`,
-        `<line x1="260" y1="190" x2="40" y2="190"/>`,
-        `<line x1="40" y1="190" x2="40" y2="30"/>`,
+        `<line x1="30" y1="40" x2="170" y2="40"/>`,
+        `<line x1="170" y1="40" x2="170" y2="130"/>`,
+        `<line x1="170" y1="130" x2="30" y2="130"/>`,
+        `<line x1="30" y1="130" x2="30" y2="40"/>`,
 
         // 兩條交叉線
-        `<line x1="40" y1="30" x2="260" y2="190"/>`,
-        `<line x1="260" y1="30" x2="40" y2="190"/>`,
+        `<line x1="42" y1="52" x2="158" y2="118"/>`,
+        `<line x1="158" y1="52" x2="42" y2="118"/>`,
 
         // 中間橫向橢圓
-        `<ellipse cx="150" cy="110" rx="55" ry="18"/>`,
+        `<ellipse cx="100" cy="85" rx="46" ry="22"/>`,
 
         // 上方三個實心圓點
-        `<circle cx="110" cy="55" r="5" fill="#222"/>`,
-        `<circle cx="150" cy="55" r="5" fill="#222"/>`,
-        `<circle cx="190" cy="55" r="5" fill="#222"/>`,
+        `<circle cx="55" cy="18" r="7" fill="#222"/>`,
+        `<circle cx="100" cy="18" r="7" fill="#222"/>`,
+        `<circle cx="145" cy="18" r="7" fill="#222"/>`,
 
         // 下方三個空心圓圈
-        `<circle cx="110" cy="165" r="9"/>`,
-        `<circle cx="150" cy="165" r="9"/>`,
-        `<circle cx="190" cy="165" r="9"/>`
+        `<circle cx="75" cy="120" r="6"/>`,
+        `<circle cx="100" cy="120" r="6"/>`,
+        `<circle cx="125" cy="120" r="6"/>`
 
     ];
+
+    target.innerHTML = `
+        <svg
+            class="drawing-svg"
+            viewBox="0 0 200 150"
+            xmlns="http://www.w3.org/2000/svg">
+
+            ${strokes.slice(0, count).map(s =>
+                `<g class="draw-stroke">${s}</g>`
+            ).join('')}
+
+        </svg>
+    `;
+}
 
     target.innerHTML = `
         <svg
